@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Head Office CRM</title>
+
+<style>
+body{
+    font-family:Arial;
+    margin:0;
+    background:#e9eef7;
+}
+
+.header{
+    background:#1f3c88;
+    color:white;
+    padding:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.container{
+    display:flex;
+    gap:15px;
+    padding:15px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#1f3c88;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td,th{
+    padding:8px;
+    border-bottom:1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+Head Office Admin CRM
+</div>
+
+<div class="container">
+
+<!-- ADD CUSTOMER -->
+<div class="card" style="width:300px;">
+<h3>Add Customer</h3>
+
+<input id="name" placeholder="Customer Name">
+<input id="loan" placeholder="Loan Amount">
+<input id="upi" placeholder="UPI ID">
+
+<button onclick="addCustomer()">Generate Link</button>
+</div>
+
+<!-- TABLE -->
+<div class="card" style="flex:1;">
+<h3>Customers</h3>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Loan</th>
+<th>Link</th>
+</tr>
+</thead>
+
+<tbody id="data"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let db = [];
+
+function generateId(){
+    return Math.random().toString(36).substring(2,8).toUpperCase();
+}
+
+function addCustomer(){
+
+    let id = generateId();
+
+    db.push({
+        id:id,
+        name:name.value,
+        loan:loan.value,
+        upi:upi.value
+    });
+
+    render();
+}
+
+function copyLink(id){
+
+    let link = window.location.origin + "/repay.html?id=" + id;
+
+    navigator.clipboard.writeText(link);
+    alert("Link Copied:\n" + link);
+}
+
+function render(){
+
+    let html="";
+
+    db.forEach(c=>{
+        html+=`
+        <tr>
+            <td>${c.name}</td>
+            <td>${c.loan}</td>
+            <td><button onclick="copyLink('${c.id}')">Copy Link</button></td>
+        </tr>`;
+    });
+
+    data.innerHTML=html;
+}
+
+</script>
+
+</body>
+</html>
